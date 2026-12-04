@@ -5,7 +5,6 @@
         xmlns:views="clr-namespace:GuardWallet.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="GuardWallet.Views.AuthorizationWindow"
-        Background="#121212"
         Title="Authorization"
         x:DataType="views:AuthorizationWindow">
     <StackPanel
@@ -24,9 +23,17 @@
                 <TextBox Text="{Binding userPassword}" PlaceholderText="Password.." />
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Preferences">
+        
+        <GroupBox Header="Strong password">
+            <ProgressBar IsIndeterminate="True" Height="20" />
+        </GroupBox>
+        
+        <GroupBox Header="Preferences theme">
             <StackPanel Spacing="8">
-                <CheckBox IsChecked="True" Content="Dark mode" />
+                <ToggleSwitch
+                    IsChecked="{Binding isDarkTheme, Mode=TwoWay}"
+                    IsCheckedChanged="ToggleButton_OnIsCheckedChanged"
+                    />
             </StackPanel>
         </GroupBox>
                 

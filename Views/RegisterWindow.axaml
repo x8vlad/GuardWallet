@@ -8,7 +8,6 @@
         x:Class="GuardWallet.Views.RegisterWindow"
         Title="RegisterWindow"
         x:DataType="views:RegisterWindow"
-        Background="#121212"
         >
     <StackPanel
         Spacing="16" Margin="16">
