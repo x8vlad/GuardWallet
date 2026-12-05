@@ -25,7 +25,10 @@
         </GroupBox>
         
         <GroupBox Header="Strong password">
-            <ProgressBar IsIndeterminate="True" Height="20" />
+            <StackPanel Spacing="8">
+                <ProgressBar Minimum="0" Maximum="5" Height="20" Value="{Binding PasswordStrength}"/>
+                <TextBlock Text="{Binding passwdStrength}"></TextBlock>
+            </StackPanel>
         </GroupBox>
         
         <GroupBox Header="Preferences theme">

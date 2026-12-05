@@ -9,16 +9,40 @@ using Avalonia.Controls.Notifications;
 using Avalonia.Interactivity;
 using GuardWallet.Services;
 using Avalonia.Styling;
-
+using System.ComponentModel;    
 namespace GuardWallet.Views;
 
-public partial class AuthorizationWindow : Window
+public partial class AuthorizationWindow : Window, INotifyPropertyChanged
 {
+    private string _userPassword = string.Empty;
+
+    
+    
     private WindowNotificationManager _notificationManager;
     public string userLogin { get; set; } =  string.Empty;
-    public string userPassword { get; set; } =  string.Empty;
 
-    public bool isDarkTheme {get; set;} = false;
+    public string userPassword
+    {
+        get { return _userPassword; }
+        set
+        {
+            _userPassword =  value; 
+            OnPropertyChanged(nameof(userPassword));
+            OnPropertyChanged(nameof(PasswordStrength));
+            OnPropertyChanged(nameof(passwdStrength));
+        }
+    }
+
+    public bool isDarkTheme {get; set;} = true;
+
+    public int PasswordStrength
+    {
+        get => EvaluatePasswordStrength(userPassword);
+    }
+
+    public string passwdStrength {get; set;} = string.Empty;
+    
+    
     public AuthorizationWindow()
     {
         InitializeComponent();
@@ -63,5 +87,19 @@ public partial class AuthorizationWindow : Window
                 app.RequestedThemeVariant = ThemeVariant.Light;
             }
         }
+    }
+
+    private int EvaluatePasswordStrength(string password)
+    {
+        // codee to evaluate 
+        
+        return 0;
+    }
+    
+    public new event PropertyChangedEventHandler? PropertyChanged;
+
+    protected virtual void OnPropertyChanged(string propertyName)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
