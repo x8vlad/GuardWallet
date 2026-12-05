@@ -91,7 +91,7 @@ public partial class AuthorizationWindow : Window, INotifyPropertyChanged
 
     private int EvaluatePasswordStrength(string password)
     {
-        // codee to evaluate 
+        // code to evaluate 
         
         return 0;
     }

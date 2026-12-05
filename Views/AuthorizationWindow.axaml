@@ -27,7 +27,7 @@
         <GroupBox Header="Strong password">
             <StackPanel Spacing="8">
                 <ProgressBar Minimum="0" Maximum="5" Height="20" Value="{Binding PasswordStrength}"/>
-                <TextBlock Text="{Binding passwdStrength}"></TextBlock>
+                <TextBlock Text="{Binding passwdStrength}"> </TextBlock>
             </StackPanel>
         </GroupBox>
         
